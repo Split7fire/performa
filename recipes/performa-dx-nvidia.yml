@@ -6,23 +6,10 @@ name: performa-dx-nvidia
 description: A performant spin with the Budgie desktop. DX image with nvidia driver (Maxwell and Pascal)
 
 # the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/split7fire/performa-dx
+base-image: ghcr.io/split7fire/performa-nvidia
 image-version: latest # You can pin to a specific version of Fedora as well
 
-# module configuration, executed in order
-# you can include multiple instances of the same module
 modules:
-    # Nvidia closed source install
-  - type: akmods
-    install: []
-    nvidia-driver: nvidia
-
-  - type: kargs
-    arch: x86_64
-    kargs:
-      - rd.driver.blacklist=nouveau
-      - modprobe.blacklist=nouveau
-      - nvidia-drm.modeset=1
-
+  - from-file: dx.yml
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully

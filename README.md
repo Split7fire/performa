@@ -10,7 +10,6 @@ The project is automatically built and maintained in several variants to suit di
 
 ### 🔹 Performa (Base Image)
 The core lightweight image featuring essential system optimizations and desktop apps:
-* **Drivers:** `xpadneo` pre-installed for seamless Xbox controller support.
 * **Networking:** `Tailscale` mesh VPN baked right into the system.
 * **Kernel & Scheduling:** `Sched_ext` (Extensible Scheduler Class) support for maximum gaming and desktop responsiveness under load.
 * **Package Management:** `Homebrew` (Brew) pre-configured to install CLI tools without mutating the read-only root filesystem.

@@ -1,0 +1,108 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+
+modules:
+  # Install system packages
+  - type: dnf
+    install:
+      packages:
+      # System & Wayland core (Budgie 10.10+ / Miriway)
+      - budgie-desktop
+      - budgie-desktop-defaults
+      - budgie-desktop-view
+      - budgie-control-center
+      - budgie-backgrounds
+      - bluejay
+      - sddm-wayland-miriway
+      - gtklock
+      - wdisplays
+      - gnome-settings-daemon
+      - dconf
+      - polkit
+      - plymouth-system-theme
+      - xdg-desktop-portal-gtk
+      - xdg-desktop-portal-wlr
+      - xdg-user-dirs-gtk
+      - network-manager-applet
+      - glib-networking
+      - seahorse
+      - pam_oo7
+
+      # Apps
+      - nautilus # File manager
+      - gnome-text-editor # Text editor
+      - papers # PDF viewer
+      - loupe # Image viewer
+      - file-roller # Archive
+      - gnome-disk-utility
+      - ptyxis # Terminal emulator
+
+      # Utilities & Drivers
+      - clinfo
+      - evtest
+      - fastfetch
+      - git-credential-libsecret
+      - lm_sensors
+      - powertop
+      - setools-console
+      - foo2zjs
+
+  - type: systemd
+    system:
+      enabled:
+        - sddm.service
+        
+    
+  # Install Tailscale
+  - type: dnf
+    repos:
+      files:
+        - https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+      keys:
+        - https://pkgs.tailscale.com/stable/fedora/repo.gpg
+    install:
+      packages:
+        - tailscale
+
+  - type: systemd
+    system:
+      enabled:
+        - tailscaled.service
+
+
+  # Disable NetworkManager Wait Online
+  - type: systemd
+    system:
+      disabled:
+        - NetworkManager-wait-online.service
+
+
+  # Install sched_ext
+  - type: dnf
+    repos:
+      copr:
+        - bieszczaders/kernel-cachyos-addons
+    install:
+      packages:
+        - scx-scheds
+        - scx-tools
+        - scx-manager
+        
+
+  # Install Brew
+  - type: brew
+    brew-analytics: false # disable telemetry
+
+  - type: default-flatpaks
+    configurations:
+      - notify: true # Send notification after install/uninstall is finished (true/false)
+        scope: system
+        # If no repo information is specified, Flathub will be used by default
+        install: # system flatpaks we want all users to have and not remove
+          - org.mozilla.firefox
+          - io.missioncenter.MissionCenter
+          - com.github.tchx84.Flatseal
+          - io.github.flattool.Ignition
+          - io.mpv.Mpv
+          - org.libreoffice.LibreOffice
+      # - scope: user # Also add Flathub user repo, but no user packages
