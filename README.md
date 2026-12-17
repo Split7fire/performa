@@ -1,6 +1,6 @@
 # Performa &nbsp; [![bluebuild build badge](https://github.com/split7fire/performa/actions/workflows/build.yml/badge.svg)](https://github.com/split7fire/performa/actions/workflows/build.yml)
 
-**Performa** is a highly opinionated, custom operating system image built on top of the COSMIC desktop environment using the BlueBuild framework. It is tailored for maximum system responsiveness, streamlined developer experience (DX), and out-of-the-box hardware compatibility.
+**Performa** is a highly opinionated, custom operating system image built on top of the Budgie desktop environment using the BlueBuild framework. It is tailored for maximum system responsiveness, streamlined developer experience (DX), and out-of-the-box hardware compatibility.
 
 ---
 
@@ -32,7 +32,7 @@ The ultimate flavor combining all Developer Experience tools with Maxwell/Pascal
 ## 💿 Installation
 
 ### ISO Installation
-You can clean-install the system by flashing [official Fedora COSMIC Atomic ISO image](https://fedoraproject.org/atomic-desktops/cosmic/)
+You can clean-install the system by flashing [official Fedora Budgie Atomic ISO image](https://fedoraproject.org/atomic-desktops/budgie/)
 
 To rebase an existing atomic Fedora installation to the latest build:
 

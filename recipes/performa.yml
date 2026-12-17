@@ -3,71 +3,70 @@
 # image will be published to ghcr.io/<user>/<name>
 name: performa
 # description will be included in the image's metadata
-description: A performant spin with the COSMIC desktop. Base image
+description: A performant spin with the Budgie desktop. Base image
 
 # the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/ublue-os/base-main
+base-image: ghcr.io/blue-build/base-images/fedora-base
 image-version: latest # You can pin to a specific version of Fedora as well
 
 # module configuration, executed in order
 # you can include multiple instances of the same module
 modules:
-  # Disable RPM signature verification for locally compiled kmod packages
-  - type: script
-    snippets:
-      - "echo '%_pkgverify_level none' > /etc/rpm/macros.verify"
-
-  # Install Advanced Linux Driver for Xbox One Wireless Gamepad
-  - type: akmods
-    install:
-      - xpadneo
-
-  # Restore strict RPM signature verification
-  - type: script
-    snippets:
-      - "rm -f /etc/rpm/macros.verify"
-
-
   # Install system packages
   - type: dnf
     install:
       packages:
       # Utilities
+      # - initial-setup-gui-wayland-miriway
       - clinfo
       - evtest
       - fastfetch
-      - foo2zjs
       - git-credential-libsecret
-      - google-noto-sans-cham-fonts
-      - google-noto-sans-linear-a-fonts
-      - google-noto-sans-linear-b-fonts
-      - libxcrypt-compat
+      # - lpf-mscore-fonts
       - lm_sensors
-      - oddjob-mkhomedir
       - powertop
       - setools-console
-      # COSMIC Desktop (https://forge.fedoraproject.org/atomic-desktops/config/src/branch/main/packages/cosmic-atomic.yaml)
-      # - ark
-      - cosmic-edit
-      - cosmic-files
-      - cosmic-initial-setup
-      # - cosmic-player
-      - cosmic-session
-      - cosmic-store
-      - cosmic-term
-      - flatpak
-      - gnome-disk-utility
-      # - gnome-system-monitor
-      - mesa-dri-drivers
-      - mesa-vulkan-drivers
-      - pam_oo7
+      - network-manager-applet
+      - nm-connection-editor
       - plymouth-system-theme
-      - system-config-printer
+      - polkit
+      - wdisplays
+      - xdg-desktop-portal
+      - xdg-desktop-portal-gtk
+      - xdg-desktop-portal-wlr
+      - xdg-user-dirs-gtk
+      - sddm-wayland-miriway
+      - gtklock
+      - gnome-settings-daemon
+      - pam_oo7
+      - seahorse
+      - glib-networking
+      # Drivers
+      - foo2zjs # Printer driver
+      # Budgie desktop https://forge.fedoraproject.org/atomic-desktops/config/src/branch/main/packages/budgie-atomic.yaml
+      - bluejay
+      - budgie-backgrounds
+      - budgie-control-center
+      - budgie-desktop
+      - budgie-desktop-defaults
+      - budgie-desktop-view
+      - dconf
+      - sddm
+      - sddm-themes
+      # Apps
+      - nemo # File manager
+      - ptyxis # Terminal emulator
+      - xed # Text editor
+      - gthumb # Image viewer
+      - engrampa # Archive
+      - atril # PDF viewer
+      - gnome-disk-utility
 
   - type: systemd
     system:
       enabled:
-        - cosmic-greeter.service
+        - sddm.service
+        - bluetooth.service
         
     
   # Install Tailscale
@@ -112,7 +111,7 @@ modules:
 
   - type: default-flatpaks
     configurations:
-      - notify: false # Send notification after install/uninstall is finished (true/false)
+      - notify: true # Send notification after install/uninstall is finished (true/false)
         scope: system
         # If no repo information is specified, Flathub will be used by default
         install: # system flatpaks we want all users to have and not remove
