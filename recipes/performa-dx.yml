@@ -6,10 +6,11 @@ name: performa-dx
 description: A performant spin with the Cosmic desktop. DX image
 
 # the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/split7fire/performa
+base-image: ghcr.io/blue-build/base-images/fedora-base
 image-version: latest # You can pin to a specific version of Fedora as well
 
 modules:
+  - from-file: desktop.yml
   - from-file: dx.yml
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully

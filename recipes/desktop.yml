@@ -5,6 +5,7 @@ modules:
   # Install system packages
   - type: dnf
     install:
+      install-weak-deps: false
       packages:
       # System & COSMIC core
       - cosmic-session
@@ -13,25 +14,24 @@ modules:
       - xdg-desktop-portal-cosmic
       - xdg-desktop-portal-gtk
       - xdg-user-dirs-gtk
-      # - dconf
-      # - polkit
-      # - plymouth-system-theme
-      # - glib-networking
-      # - seahorse
       - pam_oo7
-      # - flatpak
+      - oo7-portal
+      - gvfs
+      - gvfs-fuse
+      - gvfs-mtp
+      - gvfs-smb
+      - xdg-utils
 
       # Apps
       - cosmic-files # File manager
       - cosmic-edit # Text editor
       - cosmic-term # Terminal emulator
       - cosmic-store # App store
-      # - cosmic-viewer # Image viewer
+      - loupe # Image viewer
       - cosmic-monitor
       - papers # PDF viewer
       - gnome-disk-utility
       
-
       # Utilities & Drivers
       - clinfo
       # - evtest
@@ -41,6 +41,11 @@ modules:
       - powertop
       # - setools-console
       - foo2zjs
+
+    remove:
+      packages:
+        - gnome-keyring
+        - gnome-keyring-pam
 
   - type: systemd
     system:
