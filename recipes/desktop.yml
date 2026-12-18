@@ -6,51 +6,46 @@ modules:
   - type: dnf
     install:
       packages:
-      # System & Wayland core (Budgie 10.10+ / Miriway)
-      - budgie-desktop
-      - budgie-desktop-defaults
-      - budgie-desktop-view
-      - budgie-control-center
-      - budgie-backgrounds
-      - bluejay
-      - sddm-wayland-miriway
-      - gtklock
-      - wdisplays
-      - gnome-settings-daemon
-      - dconf
-      - polkit
-      - plymouth-system-theme
+      # System & COSMIC core
+      - cosmic-session
+      - cosmic-greeter
+      - cosmic-initial-setup
+      - xdg-desktop-portal-cosmic
       - xdg-desktop-portal-gtk
-      - xdg-desktop-portal-wlr
       - xdg-user-dirs-gtk
-      - network-manager-applet
-      - glib-networking
-      - seahorse
+      # - dconf
+      # - polkit
+      # - plymouth-system-theme
+      # - glib-networking
+      # - seahorse
       - pam_oo7
+      # - flatpak
 
       # Apps
-      - nautilus # File manager
-      - gnome-text-editor # Text editor
+      - cosmic-files # File manager
+      - cosmic-edit # Text editor
+      - cosmic-term # Terminal emulator
+      - cosmic-store # App store
+      # - cosmic-viewer # Image viewer
+      - cosmic-monitor
       - papers # PDF viewer
-      - loupe # Image viewer
-      - file-roller # Archive
       - gnome-disk-utility
-      - ptyxis # Terminal emulator
+      
 
       # Utilities & Drivers
       - clinfo
-      - evtest
+      # - evtest
       - fastfetch
       - git-credential-libsecret
       - lm_sensors
       - powertop
-      - setools-console
+      # - setools-console
       - foo2zjs
 
   - type: systemd
     system:
       enabled:
-        - sddm.service
+        - cosmic-greeter.service
         
     
   # Install Tailscale
@@ -95,14 +90,15 @@ modules:
 
   - type: default-flatpaks
     configurations:
-      - notify: true # Send notification after install/uninstall is finished (true/false)
+      - scope: user
+        repo:
+          title: Flathub (user)
+      - notify: true
         scope: system
-        # If no repo information is specified, Flathub will be used by default
+        repo:
+          title: Flathub (system)
         install: # system flatpaks we want all users to have and not remove
           - org.mozilla.firefox
-          - io.missioncenter.MissionCenter
           - com.github.tchx84.Flatseal
-          - io.github.flattool.Ignition
           - io.mpv.Mpv
           - org.libreoffice.LibreOffice
-      # - scope: user # Also add Flathub user repo, but no user packages
