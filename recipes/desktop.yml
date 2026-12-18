@@ -12,15 +12,9 @@ modules:
       - cosmic-greeter
       - cosmic-initial-setup
       - xdg-desktop-portal-cosmic
-      - xdg-desktop-portal-gtk
       - xdg-user-dirs-gtk
       - pam_oo7
       - oo7-portal
-      - gvfs
-      - gvfs-fuse
-      - gvfs-mtp
-      - gvfs-smb
-      - xdg-utils
 
       # Apps
       - cosmic-files # File manager
@@ -41,11 +35,6 @@ modules:
       - powertop
       # - setools-console
       - foo2zjs
-
-    remove:
-      packages:
-        - gnome-keyring
-        - gnome-keyring-pam
 
   - type: systemd
     system:
@@ -86,8 +75,22 @@ modules:
       packages:
         - scx-scheds
         - scx-tools
-        - scx-manager
-        
+        # - scx-manager
+
+  - type: script
+    snippets:
+      - |
+        mkdir -p /etc/scx_loader
+        cat << 'EOF' > /etc/scx_loader/config.toml
+        default_sched = "scx_bpfland"
+        default_mode = "Auto"
+        EOF
+
+  - type: systemd
+    system:
+      enabled:
+        - scx_loader.service
+  
 
   # Install Brew
   - type: brew
@@ -108,3 +111,4 @@ modules:
         install:
           - org.mozilla.firefox
           - com.github.tchx84.Flatseal
+          - dev.edfloreshz.Calculator
