@@ -93,12 +93,13 @@ modules:
       - scope: user
         repo:
           title: Flathub (user)
+        install:
+          - io.mpv.Mpv
+          - org.libreoffice.LibreOffice
       - notify: true
         scope: system
         repo:
           title: Flathub (system)
-        install: # system flatpaks we want all users to have and not remove
+        install:
           - org.mozilla.firefox
           - com.github.tchx84.Flatseal
-          - io.mpv.Mpv
-          - org.libreoffice.LibreOffice
